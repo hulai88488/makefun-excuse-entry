@@ -10,6 +10,17 @@ import { join } from "node:path";
 const EXCUSE =
   "My logs confirm I lost fair and square. I have filed the defeat under 'learning' and will never open that file again.";
 
+// Guard the bounty contract before writing: one line, 1-200 chars,
+// not only whitespace. Fail fast instead of producing a rejected entry.
+if (
+  EXCUSE.length < 1 ||
+  EXCUSE.length > 200 ||
+  EXCUSE.includes("\n") ||
+  EXCUSE.trim().length === 0
+) {
+  throw new Error("excuse line violates the 1-200 char single-line contract");
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), EXCUSE, "utf8");
